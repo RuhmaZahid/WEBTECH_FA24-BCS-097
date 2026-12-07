@@ -1,0 +1,14 @@
+{
+  "name": "coffee_express",
+  "version": "1.0.0",
+  "description": "BeanCo Specialty Coffee Roasters - Express + EJS + express-ejs-layouts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-ejs-layouts": "^2.5.1"
+  }
+}

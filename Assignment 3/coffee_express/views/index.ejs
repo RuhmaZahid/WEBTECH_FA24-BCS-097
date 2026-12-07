@@ -1,0 +1,58 @@
+<main class="container my-4">
+  <section class="hero shadow-sm">
+    <h1>Freshly Roasted<br />Specialty Coffee</h1>
+    <p>
+      Sourced sustainably, roasted with precision, delivered straight to
+      your cup.
+    </p>
+  </section>
+
+  <!-- Search Box & Sort Button -->
+  <div class="row mb-4 g-3 align-items-center">
+    <div class="col-12 col-md-6">
+      <input
+        type="text"
+        id="searchInput"
+        class="form-control"
+        placeholder="Search coffee by name..."
+      />
+    </div>
+    <div class="col-12 col-md-6 text-md-end">
+      <button id="sortPriceBtn" class="btn btn-outline-dark btn-sm px-3 py-2">
+        <i class="fa-solid fa-arrow-down-wide-short me-1"></i> Sort by Price: Default
+      </button>
+    </div>
+  </div>
+
+  <!-- CSS-Only Category Filter -->
+  <div class="filter-container mb-4">
+    <input type="radio" id="cat-all" name="category-filter" class="filter-radio" checked />
+    <label for="cat-all" class="filter-label">All</label>
+
+    <input type="radio" id="cat-light" name="category-filter" class="filter-radio" />
+    <label for="cat-light" class="filter-label">Light Roast</label>
+
+    <input type="radio" id="cat-medium" name="category-filter" class="filter-radio" />
+    <label for="cat-medium" class="filter-label">Medium Roast</label>
+
+    <input type="radio" id="cat-dark" name="category-filter" class="filter-radio" />
+    <label for="cat-dark" class="filter-label">Dark Roast</label>
+
+    <input type="radio" id="cat-espresso" name="category-filter" class="filter-radio" />
+    <label for="cat-espresso" class="filter-label">Espresso Roast</label>
+  </div>
+
+  <div class="section-header">
+    <h2>Featured Blends &amp; Origins</h2>
+    <span id="productCount">Loading coffees...</span>
+  </div>
+
+  <!-- Dynamically populated from /products.json -->
+  <div class="row g-4 product-grid" id="productGrid"></div>
+
+  <!-- No products found message container -->
+  <div id="noProductsMsg" class="text-center py-5 d-none">
+    <h3 class="font-playfair text-muted">No products found</h3>
+    <p class="text-muted small">Try adjusting your search or category filter.</p>
+  </div>
+</main>
