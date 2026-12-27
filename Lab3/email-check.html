@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3 — Email Validator</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f6f7f9;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      width: 360px;
+    }
+    input[type="email"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.65rem 0.85rem;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input.valid {
+      border-color: #16a34a;
+    }
+    input.invalid {
+      border-color: #dc2626;
+    }
+    .status {
+      min-height: 1.4rem;
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .status.valid {
+      color: #16a34a;
+    }
+    .status.invalid {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Email Validator</h1>
+    <label for="email">Email address</label>
+    <input
+      id="email"
+      type="email"
+      placeholder="name@example.com"
+      autocomplete="email"
+    />
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const emailInput = document.getElementById("email");
+    const statusEl = document.getElementById("status");
+
+    emailInput.addEventListener("input", () => {
+      const value = emailInput.value.trim();
+
+      emailInput.classList.remove("valid", "invalid");
+      statusEl.classList.remove("valid", "invalid");
+
+      if (value === "") {
+        statusEl.textContent = "";
+        return;
+      }
+
+      if (EMAIL_REGEX.test(value)) {
+        emailInput.classList.add("valid");
+        statusEl.classList.add("valid");
+        statusEl.textContent = "✓ Valid email address";
+      } else {
+        emailInput.classList.add("invalid");
+        statusEl.classList.add("invalid");
+        statusEl.textContent = "✕ Enter a valid email (e.g., user@domain.com)";
+      }
+    });
+  </script>
+</body>
+</html>

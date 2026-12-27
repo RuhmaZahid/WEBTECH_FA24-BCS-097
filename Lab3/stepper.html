@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3 — Quantity Stepper</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f6f7f9;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      width: 300px;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    button {
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    #qty {
+      min-width: 3rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Quantity Stepper</h1>
+    <p>Minimum allowed quantity is 1.</p>
+    <div class="stepper" role="group" aria-label="Quantity controls">
+      <button id="decrement" type="button" aria-label="Decrease quantity">−</button>
+      <span id="qty" aria-live="polite">1</span>
+      <button id="increment" type="button" aria-label="Increase quantity">+</button>
+    </div>
+  </main>
+
+  <script>
+    const MIN_QTY = 1;
+    let qty = 1;
+
+    const qtyEl = document.getElementById("qty");
+    const decBtn = document.getElementById("decrement");
+    const incBtn = document.getElementById("increment");
+
+    function render() {
+      qtyEl.textContent = String(qty);
+      decBtn.disabled = qty <= MIN_QTY;
+    }
+
+    decBtn.addEventListener("click", () => {
+      qty = Math.max(MIN_QTY, qty - 1);
+      render();
+    });
+
+    incBtn.addEventListener("click", () => {
+      qty += 1;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

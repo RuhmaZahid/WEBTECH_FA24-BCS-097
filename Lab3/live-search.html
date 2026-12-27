@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3 — Live Product Search</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f6f7f9;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      width: 360px;
+    }
+    input[type="search"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.65rem 0.85rem;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+    .meta {
+      font-size: 0.875rem;
+      color: #475569;
+      margin: 0.75rem 0 0.5rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    li:last-child {
+      border-bottom: none;
+    }
+    .empty {
+      color: #64748b;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Live Product Search</h1>
+    <label for="search">Filter products</label>
+    <input id="search" type="search" placeholder="Type to filter..." autocomplete="off" />
+    <p id="count" class="meta" aria-live="polite"></p>
+    <ul id="results"></ul>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      "Wireless Mechanical Keyboard",
+      "Ergonomic Vertical Mouse",
+      "USB-C Hub Dock",
+      "27-inch IPS Monitor",
+      "Noise-Cancelling Headphones",
+      "Webcam 1080p",
+      "Desk LED Lamp",
+      "Laptop Stand Aluminum",
+      "Portable SSD 1TB",
+      "Extended Desk Mat"
+    ];
+
+    const searchInput = document.getElementById("search");
+    const resultsList = document.getElementById("results");
+    const countEl = document.getElementById("count");
+
+    function renderList(query) {
+      const normalized = query.trim().toLowerCase();
+      const matches = PRODUCTS.filter((name) =>
+        name.toLowerCase().includes(normalized)
+      );
+
+      countEl.textContent = `${matches.length} of ${PRODUCTS.length} products shown`;
+      resultsList.innerHTML = "";
+
+      if (matches.length === 0) {
+        const li = document.createElement("li");
+        li.className = "empty";
+        li.textContent = "No matching products.";
+        resultsList.appendChild(li);
+        return;
+      }
+
+      for (const product of matches) {
+        const li = document.createElement("li");
+        li.textContent = product;
+        resultsList.appendChild(li);
+      }
+    }
+
+    searchInput.addEventListener("input", (event) => {
+      renderList(event.target.value);
+    });
+
+    renderList("");
+  </script>
+</body>
+</html>
