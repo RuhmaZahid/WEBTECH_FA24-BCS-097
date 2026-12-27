@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 4 — Products Client</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      background: #f6f7f9;
+    }
+    .card {
+      background: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    li:last-child {
+      border-bottom: none;
+    }
+    .error {
+      color: #dc2626;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Products</h1>
+    <p id="status">Loading...</p>
+    <ul id="product-list"></ul>
+  </main>
+
+  <script>
+    const API_URL = "http://localhost:3000/api/products";
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("product-list");
+
+    async function loadProducts() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const products = await res.json();
+
+        statusEl.textContent = `${products.length} products loaded`;
+        listEl.innerHTML = "";
+
+        for (const item of products) {
+          const li = document.createElement("li");
+          const nameSpan = document.createElement("span");
+          const priceSpan = document.createElement("strong");
+
+          nameSpan.textContent = item.name;
+          priceSpan.textContent = `$${Number(item.price).toFixed(2)}`;
+
+          li.append(nameSpan, priceSpan);
+          listEl.appendChild(li);
+        }
+      } catch (err) {
+        statusEl.textContent = `Failed to load products: ${err.message}`;
+        statusEl.className = "error";
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
