@@ -1,0 +1,152 @@
+<main class="container my-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a
+          href="/"
+          class="text-decoration-none"
+          style="color: var(--brown-mid)"
+          >Home</a
+        >
+      </li>
+      <li class="breadcrumb-item">
+        <a
+          href="/"
+          class="text-decoration-none"
+          style="color: var(--brown-mid)"
+          >Shop</a
+        >
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        <%= product.name %>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- CSS Grid with named grid-template-areas -->
+  <div class="product-grid-layout">
+    <!-- 1. Image Area -->
+    <div class="product-image-area">
+      <div class="product-card border-0 shadow-sm overflow-hidden h-100">
+        <div
+          style="
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            overflow: hidden;
+            background: #e8e0d5;
+          "
+        >
+          <img
+            src="<%= product.detailImage %>"
+            alt="<%= product.name %> Coffee Bag"
+            class="w-100 h-100 object-fit-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="product-details-area">
+      <div class="ps-lg-3">
+        <span class="roast-badge mb-2"><%= product.roast %> · Single Origin</span>
+        <h1
+          class="font-playfair display-6 fw-bold mb-2"
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            color: var(--brown-deep);
+          "
+        >
+          <%= product.name %>
+        </h1>
+        <div class="product-price fs-3 mb-3">Rs<%= product.price.toFixed(2) %></div>
+
+        <p class="text-muted mb-4">
+          <%= product.overview %>
+        </p>
+
+        <div
+          class="p-3 mb-4 rounded-3"
+          style="
+            background-color: #f1ebd9;
+            border: 1px solid rgba(124, 74, 30, 0.15);
+          "
+        >
+          <h6 class="fw-bold mb-2" style="color: var(--brown-deep)">
+            <i class="fa-solid fa-seedling me-2 text-warning"></i>Tasting
+            Notes &amp; Profile
+          </h6>
+          <p class="small mb-0 text-muted">
+            <%= product.tastingNotes %>
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <label
+            for="grindSelect"
+            class="form-label fw-semibold small text-uppercase tracking-wider"
+            >Select Grind Size</label
+          >
+         <select id="grindSelect" class="form-select form-select-sm py-2">
+            <option value="Whole Bean" selected>Whole Bean (Recommended for freshness)</option>
+            <option value="Espresso">Espresso (Fine)</option>
+            <option value="Drip / Filter">Drip / Filter (Medium)</option>
+            <option value="French Press">French Press (Coarse)</option>
+          </select>
+        </div>
+
+        <div class="row g-3 align-items-center">
+          <div class="col-4 col-sm-3">
+            <label for="qtyInput" class="visually-hidden">Quantity</label>
+            <input
+              type="number"
+              id="qtyInput"
+              class="form-control text-center py-2"
+              value="1"
+              min="1"
+              max="10"
+            />
+          </div>
+          <div class="col-8 col-sm-9">
+            <button
+              type="button"
+              class="btn btn-add w-100 py-2.5 fs-6 shadow-sm"
+              data-id="<%= product.id %>"
+              data-name="<%= product.name %>"
+              data-price="<%= product.price %>"
+              data-image="<%= product.detailImage || product.image %>"
+              data-roast="<%= product.roast %>"
+            >
+              <i class="fa-solid fa-cart-shopping me-2"></i>Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-top text-muted small">
+          <p class="mb-1">
+            <i class="fa-solid fa-truck-fast me-2 text-success"></i> Free
+            shipping on orders over Rs2000.00
+          </p>
+          <p class="mb-0">
+            <i class="fa-solid fa-rotate-left me-2 text-primary"></i>
+            Freshness guaranteed or your roast replaced
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-description-area">
+      <div class="card border-0 shadow-sm p-4 bg-white rounded-3">
+        <h3 class="font-playfair fw-bold mb-3" style="color: var(--brown-deep);">Complete Heritage &amp; Brewing Guide</h3>
+        <% product.heritage.forEach(function (paragraph) { %>
+          <p class="text-muted"><%= paragraph %></p>
+        <% }); %>
+        <h5 class="font-playfair fw-bold mt-4 mb-2 text-dark">Recommended Brewing Parameters</h5>
+        <ul class="text-muted small mb-0 ps-3">
+          <li class="mb-1"><strong>Brew Ratio:</strong> 1:16 coffee-to-water weight (e.g., 15g coffee to 240g water).</li>
+          <li class="mb-1"><strong>Water Temperature:</strong> 93°C – 95°C (just off a rolling boil).</li>
+          <li class="mb-1"><strong>Extraction Time:</strong> 3 minutes to 3 minutes 30 seconds for standard pour-overs.</li>
+          <li><strong>Storage:</strong> Store in an airtight opaque container away from direct light and moisture.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>

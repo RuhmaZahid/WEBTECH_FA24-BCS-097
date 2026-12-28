@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i
+        class="fa-solid fa-mug-hot me-2"
+        style="color: var(--brown-warm)"
+      ></i>
+      BeanCo
+    </a>
+
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav align-items-lg-center gap-lg-4 py-2 py-lg-0">
+        <li class="nav-item">
+          <a class="nav-link <%= activePage === 'home' ? 'active' : '' %>" href="/">Shop Coffee</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= activePage === 'product' ? 'active' : '' %>" href="/products/1">Single Origin</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#footer">Our Story</a>
+        </li>
+
+        <!-- Auth Controls (toggled by public/js/auth-ui.js) -->
+        <li class="nav-item" id="navLoginItem">
+          <a class="btn btn-sm btn-outline-dark px-3" href="/html/login.html">
+            <i class="fa-regular fa-user me-1"></i>Sign In
+          </a>
+        </li>
+
+        <li class="nav-item dropdown d-none" id="navUserItem">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-dark dropdown-toggle px-3"
+            id="navUserBtn"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-user me-1"></i>
+            <span id="navUserName">Account</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li>
+              <a class="dropdown-item" href="/html/checkout.html#my-orders">
+                <i class="fa-solid fa-box me-2"></i>My Orders
+              </a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <button type="button" class="dropdown-item text-danger" id="navLogoutBtn">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item mt-2 mt-lg-0">
+          <a class="btn-cart" href="/html/cart.html">
+            <i class="fa-solid fa-cart-shopping me-1"></i>Cart
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
