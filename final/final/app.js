@@ -1,9 +1,12 @@
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
+const session = require('express-session');
+const flash = require('connect-flash');
 const mongoose = require('mongoose');
 
 const productRoutes = require('./routes/products');
+const cartRoutes = require('./routes/cart');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,9 +17,40 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', productRoutes);
+if (!process.env.SESSION_SECRET) {
+  console.error('Missing SESSION_SECRET in .env');
+  process.exit(1);
+}
 
-// Catch-all 404 for unknown URLs
+app.use(
+  session({
+    name: 'beanco.sid',
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
+      maxAge: 60 * 60 * 1000 // 1 hour
+    }
+  })
+);
+app.use(flash());
+
+// Temporary Task 4 locals so flash messages & badge render during PRG testing (refined in Task 7)
+app.use((req, res, next) => {
+  const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+  res.locals.cartCount = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+  res.locals.flash = {
+    success: req.flash('success'),
+    error: req.flash('error')
+  };
+  next();
+});
+
+app.use('/', productRoutes);
+app.use('/cart', cartRoutes);
+
 app.use((req, res) => {
   res.status(404).render('error', {
     pageTitle: 'Page not found — BeanCo',
@@ -27,7 +61,6 @@ app.use((req, res) => {
   });
 });
 
-// 4-argument error-handling middleware (must be registered last)
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).render('error', {
