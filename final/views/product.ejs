@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<main class="container my-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/" class="text-decoration-none" style="color: var(--brown-mid)">Home</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="/" class="text-decoration-none" style="color: var(--brown-mid)">Shop</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
+    </ol>
+  </nav>
+
+  <div class="product-grid-layout row g-4">
+    <div class="col-md-5">
+      <div class="product-card border-0 shadow-sm overflow-hidden">
+        <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #e8e0d5;">
+          <img
+            src="<%= product.image || 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1000&h=750&fit=crop&auto=format&q=85' %>"
+            alt="<%= product.name %>"
+            class="w-100 h-100 object-fit-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="ps-lg-3">
+        <span class="roast-badge mb-2"><%= product.category %></span>
+        <h1
+          class="display-6 fw-bold mb-2"
+          style="font-family: 'Playfair Display', serif; color: var(--brown-deep);"
+        >
+          <%= product.name %>
+        </h1>
+        <div class="product-price fs-3 mb-2">Rs<%= Number(product.price).toFixed(2) %></div>
+        <p class="mb-3 fw-semibold">
+          <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
+        </p>
+        <p class="text-muted mb-4"><%= product.description %></p>
+
+        <form action="/cart/add/<%= product._id %>" method="POST" class="row g-3 align-items-center">
+          <div class="col-4 col-sm-3">
+            <label for="qtyInput" class="visually-hidden">Quantity</label>
+            <input
+              type="number"
+              id="qtyInput"
+              name="qty"
+              class="form-control text-center py-2"
+              value="1"
+              min="1"
+              max="5"
+              <%= product.stock <= 0 ? 'disabled' : '' %>
+            />
+          </div>
+          <div class="col-8 col-sm-6">
+            <button
+              type="submit"
+              class="btn btn-add w-100 py-2 shadow-sm"
+              <%= product.stock <= 0 ? 'disabled' : '' %>
+            >
+              <i class="fa-solid fa-cart-shopping me-2"></i>Add to Cart
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

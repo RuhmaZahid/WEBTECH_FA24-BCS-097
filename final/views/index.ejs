@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<main class="container my-4">
+  <section class="hero shadow-sm">
+    <h1>Freshly Roasted<br />Specialty Coffee</h1>
+    <p>
+      Sourced sustainably, roasted with precision, delivered straight to
+      your cup.
+    </p>
+  </section>
+
+  <div class="section-header">
+    <h2>Featured Blends &amp; Origins</h2>
+    <span><%= products.length %> specialty coffees</span>
+  </div>
+
+  <% if (!products || products.length === 0) { %>
+    <div class="text-center py-5">
+      <p class="fs-5 text-muted">No products available</p>
+    </div>
+  <% } else { %>
+    <div class="row g-4 product-grid" id="productGrid">
+      <% products.forEach(product => { %>
+        <div class="col-12 col-sm-6 col-lg-3 product-item">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img
+                src="<%= product.image || 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&h=534&fit=crop&auto=format&q=82' %>"
+                alt="<%= product.name %>"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-body">
+              <span class="roast-badge"><%= product.category %></span>
+              <p class="product-name">
+                <a href="/products/<%= product._id %>"><%= product.name %></a>
+              </p>
+              <p class="product-desc"><%= product.description %></p>
+              <div class="product-footer">
+                <span class="product-price">Rs<%= Number(product.price).toFixed(2) %></span>
+                <form action="/cart/add/<%= product._id %>" method="POST" class="d-inline">
+                  <input type="hidden" name="qty" value="1" />
+                  <button
+                    type="submit"
+                    class="btn-add"
+                    <%= product.stock <= 0 ? 'disabled' : '' %>
+                  >
+                    <%= product.stock > 0 ? 'Add to Cart' : 'Out of stock' %>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>
+```[cite: 2, 3]
+
