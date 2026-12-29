@@ -5,6 +5,7 @@ const session = require('express-session');
 const flash = require('connect-flash');
 const mongoose = require('mongoose');
 
+const { requestLogger, attachLocals } = require('./middleware/custom');
 const productRoutes = require('./routes/products');
 const cartRoutes = require('./routes/cart');
 
@@ -16,6 +17,9 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Custom request logger middleware
+app.use(requestLogger);
 
 if (!process.env.SESSION_SECRET) {
   console.error('Missing SESSION_SECRET in .env');
@@ -37,16 +41,8 @@ app.use(
 );
 app.use(flash());
 
-// Temporary Task 4 locals so flash messages & badge render during PRG testing (refined in Task 7)
-app.use((req, res, next) => {
-  const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
-  res.locals.cartCount = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
-  res.locals.flash = {
-    success: req.flash('success'),
-    error: req.flash('error')
-  };
-  next();
-});
+// Custom locals middleware (cartCount badge + one-time flash alerts on every page)
+app.use(attachLocals);
 
 app.use('/', productRoutes);
 app.use('/cart', cartRoutes);
